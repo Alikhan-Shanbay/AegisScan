@@ -1,0 +1,3 @@
+# no heavy deps — standard library only
+# if you want pretty output, you can add:
+# rich==13.3.0

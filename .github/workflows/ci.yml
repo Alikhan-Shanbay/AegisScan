@@ -1,0 +1,26 @@
+name: AegisScan CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Run scanner and tests
+        run: |
+          python aegisscan.py example_contracts/Vault.sol --json report.json --md report.md
+          python tests/test_aegisscan.py
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegisscan-report
+          path: report.json
