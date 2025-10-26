@@ -15,7 +15,7 @@ a quick pre-scan that highlights suspicious patterns and helps prioritize manual
 
 ```bash
 # clone repo
-git clone https://github.com/<your-username>/AegisScan.git
+git clone https://github.com/Alikhan-Shanbay/AegisScan.git
 cd AegisScan
 
 # scan a single file
